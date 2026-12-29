@@ -1,17 +1,11 @@
 from dotenv import load_dotenv
-import openai
 from deepeval import assert_test
 from deepeval.test_case import LLMTestCase, SingleTurnParams
 from deepeval.metrics import GEval
 
+from evals.simple_query import simple_openai_query
+
 load_dotenv(override=True)
-
-
-def simple_openai_query(user_prompt: str) -> str:
-    model = "gpt-6-luna"
-    client = openai.OpenAI()
-    response = client.responses.create(model=model, input=user_prompt)
-    return response.output_text
 
 
 #         name="Correctness",
